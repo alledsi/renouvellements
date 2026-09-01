@@ -215,6 +215,14 @@ def list_proposals(request):
         
     
 
+    # ===== Filtre par bureau (le juriste peut se concentrer sur un bureau) =====
+    bureaux = sorted({(d.get("LIBELLE_BUREAU") or "").strip() for d in data if (d.get("LIBELLE_BUREAU") or "").strip()})
+    # Le bouton « Générer » agit sur toute l'agence : on garde le total de la région
+    gen_count = sum(1 for d in data if d.get("STATUT_PROPOSITION") == "APPROUVE" and d.get("PRET_GENERE") == "N")
+    bureau_sel = (request.GET.get("bureau") or "").strip()
+    if bureau_sel:
+        data = [d for d in data if (d.get("LIBELLE_BUREAU") or "").strip() == bureau_sel]
+
     # Statistiques globales
     stats = {
         "total": len(data),
@@ -296,6 +304,9 @@ def list_proposals(request):
         "rapport": rapport,
         "rapport_bureaux": rapport_bureaux,
         "date_tirage": _date_tirage(data),
+        "bureaux": bureaux,
+        "bureau_sel": bureau_sel,
+        "gen_count": gen_count,
     })
 
 @csrf_exempt

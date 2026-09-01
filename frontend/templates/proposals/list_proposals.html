@@ -11,18 +11,31 @@
 </div>
 <div class="container pb-5" style="padding-bottom: 80px;">
 
-  <div class="d-flex justify-content-between align-items-center mb-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
     <div>
       <h2 class="fw-bold mb-1">Comité de Crédit : AGENCE {{region}}</h2>
       <p class="text-muted mb-0">Gestion des propositions de renouvellement</p>
       {% if date_tirage %}<span class="badge rounded-pill bg-primary-subtle text-primary-emphasis mt-2">Tirage du {{ date_tirage }}</span>{% endif %}
     </div>
-    <button id="generatePretsBtn"
-            type="button"
-            class="btn btn-success btn-lg"
-            {% if stats.approuve == 0 %}disabled{% endif %}>
-      Générer les prêts ({{ stats.approuve }})
-    </button>
+    <div class="d-flex flex-wrap align-items-center gap-3">
+      {% if bureaux %}
+      <form method="get" action="{% url 'list_proposals' %}" class="d-flex align-items-center gap-2">
+        <label class="fw-semibold text-muted mb-0">Bureau :</label>
+        <select name="bureau" class="form-select w-auto" onchange="this.form.submit()">
+          <option value="">Tous les bureaux</option>
+          {% for b in bureaux %}
+          <option value="{{ b }}" {% if b == bureau_sel %}selected{% endif %}>{{ b }}</option>
+          {% endfor %}
+        </select>
+      </form>
+      {% endif %}
+      <button id="generatePretsBtn"
+              type="button"
+              class="btn btn-success btn-lg"
+              {% if gen_count == 0 %}disabled{% endif %}>
+        Générer les prêts ({{ gen_count }})
+      </button>
+    </div>
   </div>
 
   <!-- Zone d'alerte -->
