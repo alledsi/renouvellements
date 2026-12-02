@@ -98,13 +98,13 @@ def verifier_utilisateur(username: str):
         SELECT CUTI
         FROM EVUTI
         WHERE CODE_SERV = :code_serv
-          AND DMMP >= TRUNC(SYSDATE - 90)
+          AND DMMP >= TRUNC(SYSDATE - 120)
     """
     sql2 = """
         SELECT e.CUTI, r.lib_region
         FROM EVUTI e, REGION r
         WHERE e.CODE_REGION = r.CODE_REGION and e.CODE_SERV = :code_serv
-          AND e.DMMP >= TRUNC(SYSDATE - 90)
+          AND e.DMMP >= TRUNC(SYSDATE - 120)
     """
     try:
         conn = get_conn()
@@ -238,7 +238,7 @@ def list_proposals(user: str):
         SELECT CODE_REGION
         FROM EVUTI
         WHERE CODE_SERV = :code_serv
-        AND DMMP >= TRUNC(SYSDATE -90) 
+        AND DMMP >= TRUNC(SYSDATE -120) 
         AND CUTI = :code_util)
         """
         cur.execute(sql, {"code_serv": "004", "code_util": user})
@@ -456,7 +456,7 @@ def generate_prets(user: str):
         FROM EVUTI
         WHERE CODE_SERV = :code_serv
         AND CUTI = :code_util
-        AND DMMP >= TRUNC(SYSDATE -90) 
+        AND DMMP >= TRUNC(SYSDATE -120) 
         """
         cur.execute(sql, {"code_serv": "004", "code_util": user})
         row = cur.fetchone()
