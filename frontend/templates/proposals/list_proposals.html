@@ -384,9 +384,9 @@ if (typeof flatpickr !== "undefined") {
     disableMobile: true,
     disable: [
       function (date) {
-        // grise tous les jours sauf le 10, le 15 et le 20
+        // grise tous les jours sauf le 5, le 15 et le 20
         const jour = date.getDate();
-        return jour !== 10 && jour !== 15 && jour !== 20;
+        return jour !== 5 && jour !== 15 && jour !== 20;
       }
     ]
   });
