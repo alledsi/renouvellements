@@ -320,10 +320,10 @@
 </div>
 
 {{ rapport_bureaux|json_script:"rapport-data" }}
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/l10n/fr.js"></script>
+<link rel="stylesheet" href="{% static 'vendor/flatpickr.min.css' %}">
+<script src="{% static 'vendor/chart.umd.min.js' %}"></script>
+<script src="{% static 'vendor/flatpickr.min.js' %}"></script>
+<script src="{% static 'vendor/flatpickr-fr.js' %}"></script>
 <script>
 // ====== Onglets + recherche (côté client) ======
 let currentCat = "EN_ATTENTE";

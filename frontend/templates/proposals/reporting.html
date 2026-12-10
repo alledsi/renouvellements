@@ -299,7 +299,7 @@
 
 {{ rapport_regions|json_script:"regions-data" }}
 {{ rapport_bureaux|json_script:"bureaux-data" }}
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="{% static 'vendor/chart.umd.min.js' %}"></script>
 <script>
 // ===== Onglets (statut) + recherche =====
 let currentCat = "TOUS";
